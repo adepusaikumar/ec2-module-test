@@ -1,8 +1,13 @@
 module "ec2" {
     source = "../terraform-aws-ec2-module"
-    ami_id = "ami-0220d79f3f480ecf5"
+    #project = "roboshop"
+    project = var.project_name
+    environment = var.env
+    ami_id = data.aws_ami.joindevops.id
+    sg_ids = var.sg_ids
     instance_type = "t3.small"
-    sg_ids = ["sg-0b5a7d56ff69af5a4"]
-    project = "Roboshop"
-    environment = "dev"
+    tags = {
+        Name = "${var.project_name}-${var.env}-${var.component}"
+        Component = var.component
+    }
 }
